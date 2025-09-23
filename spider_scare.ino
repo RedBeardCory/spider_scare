@@ -5,7 +5,7 @@
 #define TRIGGER_PIN 7
 #define ECHO_PIN 6
 // limiting to short distance so that it waits till the person is very close
-#define MAX_DISTANCE_CM 30
+#define MAX_DISTANCE_CM 10
 
 // time in milliseconds between each prank
 #define PRANK_WAIT_TIME 5000
@@ -18,7 +18,7 @@
 #define SERVO_END 90
 
 // time the air valve should remain open in milliseconds
-#define AIRBURST_TIME 100
+#define AIRBURST_TIME 200
 
 Servo servo;
 NewPing sonar(TRIGGER_PIN, ECHO_PIN, MAX_DISTANCE_CM);
@@ -58,6 +58,7 @@ void reset_prank() {
 void loop() {
     int distance;
     distance = get_distance_cm();
+
 
     if (distance > 0) {
         execute_prank();
